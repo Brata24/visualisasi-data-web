@@ -27,26 +27,3 @@ Seluruh data pada repositori ini berasal dari publikasi terbuka resmi (bukan dat
 2. **Pie Chart:** Proporsi populasi kendaraan bermotor nasional berdasarkan jenis kendaraan (BPS 2025) serta komposisi pangsa pasar merek mobil (GAIKINDO 2025).
 3. **Bar Chart (Vertikal):** Perbandingan populasi sepeda motor dan mobil penumpang antarprovinsi dengan filter wilayah kepulauan.
 4. **Bar Chart (Horizontal):** Perbandingan 10 merek mobil terlaris di Indonesia sepanjang tahun 2025.
-
-## Cara Menjalankan Secara Lokal
-
-Buka langsung file `index.html` menggunakan browser, atau jalankan static server sederhana:
-
-```bash
-npx serve .
-```
-
-## Panduan Deployment ke GitHub & Vercel
-
-1. Inisialisasi Git dan *push* ke repositori GitHub Anda:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: dashboard visualisasi data kendaraan Indonesia 2025"
-   git branch -M main
-   git remote add origin https://github.com/<username>/<nama-repo>.git
-   git push -u origin main
-   ```
-2. Buka [vercel.com](https://vercel.com), login menggunakan akun GitHub, lalu klik **Add New... -> Project**.
-3. Pilih repositori GitHub yang baru dibuat, biarkan **Framework Preset: Other** dan **Root Directory: `./`**, lalu klik **Deploy**.
-4. Setelah selesai, uji URL publik `https://<nama-project>.vercel.app` melalui browser desktop dan smartphone.
