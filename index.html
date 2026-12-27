@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Kendaraan Motor dan Mobil Indonesia Tahun 2025</title>
+  <meta
+    name="description"
+    content="Dashboard visualisasi data populasi kendaraan bermotor 38 provinsi (BPS/Korlantas Polri) serta penjualan bulanan sepeda motor (AISI) dan mobil (GAIKINDO) di Indonesia tahun 2025."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="kicker">PUBLIKASI DATA OTOMOTIF NASIONAL &middot; TAHUN DATA 2025</span>
+        <nav class="quick-nav" aria-label="Navigasi halaman">
+          <a href="#visualisasi">Visualisasi</a>
+          <a href="#tabel-data">Tabel &amp; CSV</a>
+          <a href="#sumber-data">Sumber Resmi</a>
+        </nav>
+      </div>
+      <h1>Data Kendaraan Motor dan Mobil Indonesia Tahun 2025</h1>
+      <p class="subtitle">
+        Ringkasan statistik kendaraan bermotor terdaftar pada 38 provinsi berdasarkan pencatatan
+        <strong>BPS / Korlantas Polri</strong>, dilengkapi realisasi distribusi penjualan sepeda motor domestik
+        (<strong>AISI</strong>) dan mobil <em>wholesales</em> (<strong>GAIKINDO</strong>) periode Januari&ndash;Desember 2025.
+      </p>
+    </header>
+
+    <section class="kpi-strip" aria-label="Ringkasan indikator utama 2025">
+      <article class="kpi-item">
+        <span class="kpi-label">Total Kendaraan Terdaftar (2025)</span>
+        <strong class="kpi-value" id="kpiTotalPopulasi">172.938.093</strong>
+        <span class="kpi-note">Akumulasi 38 provinsi (BPS / Polri)</span>
+      </article>
+      <article class="kpi-item">
+        <span class="kpi-label">
+          <span class="swatch swatch-motor" aria-hidden="true"></span>Populasi Sepeda Motor
+        </span>
+        <strong class="kpi-value" id="kpiPopulasiMotor">145.247.420</strong>
+        <span class="kpi-note">83,99% dari total kendaraan nasional</span>
+      </article>
+      <article class="kpi-item">
+        <span class="kpi-label">
+          <span class="swatch swatch-mobil" aria-hidden="true"></span>Populasi Mobil Penumpang
+        </span>
+        <strong class="kpi-value" id="kpiPopulasiMobil">20.907.972</strong>
+        <span class="kpi-note">12,09% nasional (truk &amp; bus: 6.782.701 unit)</span>
+      </article>
+      <article class="kpi-item">
+        <span class="kpi-label">Distribusi Baru Jan&ndash;Des 2025</span>
+        <div class="kpi-split">
+          <div>
+            <strong class="kpi-subvalue">6.412.769</strong>
+            <span class="kpi-subtag">Motor (AISI, +1,25% YoY)</span>
+          </div>
+          <div>
+            <strong class="kpi-subvalue">803.687</strong>
+            <span class="kpi-subtag">Mobil (GAIKINDO, -7,17% YoY)</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <main id="visualisasi" class="dashboard-main">
+      <!-- Baris 1: Line Chart & Pie Chart -->
+      <div class="chart-row chart-row-top">
+        <section class="card chart-card" aria-labelledby="title-line-chart">
+          <div class="card-header">
+            <div>
+              <span class="chart-tag">LINE CHART &middot; TREN BULANAN</span>
+              <h2 id="title-line-chart">Tren Distribusi Bulanan Sepeda Motor dan Mobil (Jan&ndash;Des 2025)</h2>
+              <p class="card-desc">
+                Perubahan volume distribusi domestik sepeda motor (AISI) dan <em>wholesales</em> mobil (GAIKINDO) setiap bulan sepanjang 2025.
+              </p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Filter seri tren bulanan">
+              <button type="button" class="seg-btn active" data-line-mode="both">Keduanya</button>
+              <button type="button" class="seg-btn" data-line-mode="motor">Motor</button>
+              <button type="button" class="seg-btn" data-line-mode="mobil">Mobil</button>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap chart-tall">
+            <canvas id="lineChart"></canvas>
+          </div>
+
+          <p class="chart-caption">
+            <strong>Catatan tren:</strong> Kedua segmen mengalami penurunan pada April 2025 (periode libur Idulfitri: motor 406.691 unit, mobil 52.108 unit). Penjualan motor mencapai puncak pada Oktober (590.362 unit), sedangkan mobil melonjak tajam pada Desember hingga 94.100 unit.
+          </p>
+        </section>
+
+        <section class="card chart-card" aria-labelledby="title-pie-chart">
+          <div class="card-header">
+            <div>
+              <span class="chart-tag">PIE CHART &middot; KOMPOSISI &amp; PROPORSI</span>
+              <h2 id="title-pie-chart">Proporsi Kendaraan Bermotor Indonesia (2025)</h2>
+              <p class="card-desc" id="desc-pie-chart">
+                Komposisi populasi kendaraan bermotor terdaftar menurut jenis kendaraan secara nasional.
+              </p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Pilih mode komposisi pie chart">
+              <button type="button" class="seg-btn active" data-pie-mode="jenis">Jenis Kendaraan</button>
+              <button type="button" class="seg-btn" data-pie-mode="merek">Pangsa Mobil</button>
+            </div>
+          </div>
+
+          <div class="pie-layout">
+            <div class="chart-canvas-wrap chart-pie-wrap">
+              <canvas id="pieChart"></canvas>
+            </div>
+            <div class="pie-breakdown" id="pieBreakdown" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Baris 2: Bar Chart Provinsi & Bar Chart Merek Mobil -->
+      <div class="chart-row chart-row-bottom">
+        <section class="card chart-card" aria-labelledby="title-bar-provinsi">
+          <div class="card-header">
+            <div>
+              <span class="chart-tag">BAR CHART &middot; PERBANDINGAN KATEGORI WILAYAH</span>
+              <h2 id="title-bar-provinsi">Perbandingan Sepeda Motor dan Mobil Penumpang per Provinsi (2025)</h2>
+              <p class="card-desc">
+                Perbandingan jumlah kendaraan roda dua dan mobil penumpang terdaftar antarprovinsi berdasarkan data BPS / Korlantas Polri.
+              </p>
+            </div>
+            <div class="controls-inline">
+              <label class="sr-only" for="regionSelect">Pilih wilayah kepulauan</label>
+              <select id="regionSelect" class="select-input">
+                <option value="top10">10 Provinsi Tertinggi</option>
+                <option value="Jawa">Pulau Jawa (6 Provinsi)</option>
+                <option value="Sumatera">Pulau Sumatera (10 Provinsi)</option>
+                <option value="Kalimantan">Pulau Kalimantan (5 Provinsi)</option>
+                <option value="Sulawesi">Pulau Sulawesi (6 Provinsi)</option>
+                <option value="Bali & Nusa Tenggara">Bali &amp; Nusa Tenggara (3 Provinsi)</option>
+                <option value="Maluku & Papua">Maluku &amp; Papua (8 Provinsi)</option>
+              </select>
+
+              <div class="segmented-control" role="group" aria-label="Filter jenis pada grafik provinsi">
+                <button type="button" class="seg-btn active" data-prov-mode="both">Motor &amp; Mobil</button>
+                <button type="button" class="seg-btn" data-prov-mode="motor">Motor</button>
+                <button type="button" class="seg-btn" data-prov-mode="mobil">Mobil</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap chart-tall">
+            <canvas id="barProvinsiChart"></canvas>
+          </div>
+
+          <p class="chart-caption">
+            <strong>Temuan wilayah:</strong> Jawa Barat memiliki populasi sepeda motor tertinggi nasional (24.260.590 unit), namun untuk kategori mobil penumpang, Jawa Timur menempati urutan pertama (5.588.804 unit) melampaui Jawa Barat (2.980.773 unit) dan DKI Jakarta (2.336.960 unit).
+          </p>
+        </section>
+
+        <section class="card chart-card" aria-labelledby="title-bar-merek">
+          <div class="card-header">
+            <div>
+              <span class="chart-tag">BAR CHART &middot; PERBANDINGAN MEREK MOBIL</span>
+              <h2 id="title-bar-merek">10 Merek Mobil Terlaris di Indonesia Tahun 2025</h2>
+              <p class="card-desc">
+                Volume distribusi <em>wholesales</em> Januari&ndash;Desember 2025 per merek menurut data GAIKINDO (dalam unit).
+              </p>
+            </div>
+            <div class="origin-legend" aria-label="Keterangan warna negara asal merek">
+              <span><i class="swatch swatch-jp"></i>Jepang</span>
+              <span><i class="swatch swatch-cn"></i>Tiongkok</span>
+              <span><i class="swatch swatch-kr"></i>Korea Selatan</span>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap chart-tall">
+            <canvas id="barMerekChart"></canvas>
+          </div>
+
+          <p class="chart-caption">
+            <strong>Catatan pasar 2025:</strong> Merek Jepang masih memimpin melalui Toyota (250.431 unit; 31,16%) dan Daihatsu (130.677 unit; 16,26%), sementara pabrikan kendaraan listrik Tiongkok BYD menembus peringkat ke-6 nasional (46.711 unit; 5,81%).
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bagian Tabel Data & Unduh CSV -->
+    <section id="tabel-data" class="card table-section" aria-labelledby="title-table-section">
+      <div class="table-header">
+        <div>
+          <span class="chart-tag">LAMPIRAN DATASET</span>
+          <h2 id="title-table-section">Tabel Data Lengkap &amp; Unduhan CSV (2025)</h2>
+        </div>
+        <div class="table-actions">
+          <div class="segmented-control" role="tablist" aria-label="Pilih tabel dataset">
+            <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-table-tab="provinsi">
+              38 Provinsi (BPS)
+            </button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-table-tab="bulanan">
+              Penjualan Bulanan
+            </button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-table-tab="merek">
+              Top 10 Merek Mobil
+            </button>
+          </div>
+
+          <div class="table-tools">
+            <input
+              type="search"
+              id="provinceSearch"
+              class="search-input"
+              placeholder="Cari provinsi atau pulau..."
+              aria-label="Cari provinsi atau pulau"
+            />
+            <a
+              id="downloadCsvLink"
+              class="btn-outline"
+              href="data/bps_populasi_kendaraan_provinsi_2025.csv"
+              download
+            >
+              Unduh CSV
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table" id="datasetTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+          <tfoot id="tableFoot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bagian Sumber Data Asli -->
+    <footer id="sumber-data" class="sources-footer">
+      <div class="sources-header">
+        <h2>Sumber Data Primer &amp; Metodologi</h2>
+        <p>
+          Seluruh angka pada dashboard ini bersumber dari publikasi statistik resmi tahun 2025 (bukan data simulasi/<em>dummy</em>).
+        </p>
+      </div>
+
+      <div class="sources-grid">
+        <article class="source-item">
+          <span class="source-code">SUMBER 01 &middot; POPULASI KENDARAAN</span>
+          <h3>Badan Pusat Statistik (BPS) &amp; Korlantas Polri</h3>
+          <p>
+            Tabel Statistik: <em>Jumlah Kendaraan Bermotor Menurut Provinsi dan Jenis Kendaraan (unit), 2025</em>. Mencakup 38 provinsi dengan total 172.938.093 unit terdaftar (tidak termasuk kendaraan dinas TNI/Polri &amp; Korps Diplomatik).
+          </p>
+          <div class="source-links">
+            <a
+              href="https://www.bps.go.id/id/statistics-table/3/VjJ3NGRGa3dkRk5MTlU1bVNFOTVVbmQyVURSTVFUMDkjMyMwMDAw/jumlah-kendaraan-bermotor-menurut-provinsi-dan-jenis-kendaraan--unit-.html?year=2025"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buka Tabel BPS 2025 &nearr;
+            </a>
+            <a href="data/bps_populasi_kendaraan_provinsi_2025.csv" download>CSV Provinsi</a>
+          </div>
+        </article>
+
+        <article class="source-item">
+          <span class="source-code">SUMBER 02 &middot; SEPEDA MOTOR</span>
+          <h3>Asosiasi Industri Sepedamotor Indonesia (AISI)</h3>
+          <p>
+            Publikasi: <em>Statistic Distribution &mdash; Domestic Motorcycle Sales (Januari&ndash;Desember 2025)</em>. Realisasi distribusi sepeda motor domestik sepanjang tahun 2025 tercatat sebesar 6.412.769 unit.
+          </p>
+          <div class="source-links">
+            <a href="https://www.aisi.or.id/statistic/" target="_blank" rel="noopener noreferrer">
+              Buka Statistik AISI &nearr;
+            </a>
+            <a href="data/aisi_gaikindo_penjualan_bulanan_2025.csv" download>CSV Bulanan</a>
+          </div>
+        </article>
+
+        <article class="source-item">
+          <span class="source-code">SUMBER 03 &middot; MOBIL RODA EMPAT/LEBIH</span>
+          <h3>Gabungan Industri Kendaraan Bermotor Indonesia (GAIKINDO)</h3>
+          <p>
+            Publikasi: <em>Indonesian Automobile Industry Data (Januari&ndash;Desember 2025)</em>. Total distribusi <em>wholesales</em> mobil nasional tercatat 803.687 unit (dan <em>retail sales</em> sebesar 833.692 unit).
+          </p>
+          <div class="source-links">
+            <a
+              href="https://www.gaikindo.or.id/indonesian-automobile-industry-data/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buka Data GAIKINDO &nearr;
+            </a>
+            <a href="data/gaikindo_top10_merek_mobil_2025.csv" download>CSV Merek Mobil</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="footer-meta">
+        <span>Tugas Visualisasi Data Berbasis Web &middot; HTML, CSS, JavaScript &amp; Chart.js</span>
+        <span>Data Tahun 2025 &middot; Siap Publikasi Vercel</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="data/dataset.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
